@@ -16,7 +16,7 @@ enquiry form ─▶ draft proposal from a package ─▶ studio edits & sends �
                (kickoff link)    (Drive-style)     (Linear-style)     (signed webhook)
 ```
 
-**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -24,7 +24,7 @@ enquiry form ─▶ draft proposal from a package ─▶ studio edits & sends �
 |---|---|
 | ![Proposal](docs/proposal.png) | ![Client](docs/client.png) |
 
-An example of the signed PDF the client receives: docs/signed-example.pdf, with the agreement and a signature certificate.
+An example of the signed PDF the client receives: [docs/signed-example.pdf](docs/signed-example.pdf), with the agreement and a signature certificate.
 
 ## Run it
 

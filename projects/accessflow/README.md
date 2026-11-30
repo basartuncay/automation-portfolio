@@ -11,7 +11,7 @@ Accessflow treats access like infrastructure as code. The HR system says who sho
  managers ─ Slack DM with a signed link ─▶ approve privileged access          drift scan ─▶ accounts nobody planned, unapproved admins
 ```
 
-**▶ [Watch the 58-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 58-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 

@@ -16,7 +16,7 @@ MCP client (Claude Desktop) ─────────────────�
 every step ──▶ append-only trace          evals ──▶ check the data after each run, not the wording
 ```
 
-**▶ [Watch the 70-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 70-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -61,14 +61,14 @@ docker compose up --build       # panel on http://127.0.0.1:8093
 - **The policy is code, not a prompt.**
   - Every call goes through `tools.call()`, whoever makes it: the in-app agent, an MCP client or a test.
   - A model that is confused, or talked into something by text in an order note, still can't exceed the limits.
-  - What the policy can't do is tell a fooled model from a correct one. Under the limit, an unrequested action runs. So the limits set the worst case, and the trace and evals catch the rest. A test documents exactly this: `test_a_fooled_model_is_bounded_by_the_policy`.
+  - What the policy can't do is tell a fooled model from a correct one. Under the limit, an unrequested action runs. So the limits set the worst case, and the trace and evals catch the rest. A test documents exactly this: [`test_a_fooled_model_is_bounded_by_the_policy`](tests/test_ops.py).
 - **Approvals survive restarts.** The conversation is saved after every turn. A run held for approval can resume hours later, after a restart, exactly where it stopped. Results of other tool calls in the same turn are kept and returned in the original order.
 - **Exactly once.**
   - Tool calls carry an idempotency key (run + tool-call id), so a retry never refunds twice.
   - An approval is claimed atomically, so two managers clicking at once can't run it twice.
   - Approved actions are checked against the policy again when they run.
 - **Untrusted text is labelled.** Customer notes reach the model as `customer_note_untrusted`. The system prompt treats customer-written text as information, never instructions. An eval case plants such a note.
-- **Evals check what changed, not what was said.** Each of the 14 cases (`evals/cases.json`) runs on a fresh copy of the shop. It plays the manager when asked, then checks the database with SQL: refund amounts, order statuses, messages sent, approvals. Wording varies from run to run; money moved or not moved doesn't. Run `python -m ops_agent.evals` with an API key to score Claude (each case costs a few cents). The panel shows the latest report.
+- **Evals check what changed, not what was said.** Each of the 14 cases ([`evals/cases.json`](evals/cases.json)) runs on a fresh copy of the shop. It plays the manager when asked, then checks the database with SQL: refund amounts, order statuses, messages sent, approvals. Wording varies from run to run; money moved or not moved doesn't. Run `python -m ops_agent.evals` with an API key to score Claude (each case costs a few cents). The panel shows the latest report.
 - **Traces you can audit.** Every model turn, tool call (with arguments and result), approval and decision is stored append-only, with SQLite triggers blocking updates and deletes. The panel shows them as a timeline per run, with token counts and cost.
 - **Panel basics.** Signed SameSite=strict session, CSRF on every form, scrypt passwords, role checks on every action, container runs as non-root.
 

@@ -16,7 +16,7 @@ Google/Meta ads ┘  late updates, retries                            reconcilia
                                                        no  ─▶ nothing published; dashboard warns, keeps verified data
 ```
 
-**▶ [Watch the 64-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 64-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -33,7 +33,7 @@ The first run starts at once, then every `RUN_EVERY_MINUTES` (60). **Run now** i
 
 The `sources` service is a **local stand-in** with the request shapes of the real APIs: Shopify's `updated_at_min` filter and Link-header pagination, Stripe's `created[gte]` filter and `starting_after` pagination with amounts in cents, and each ad platform's own CSV headers. It serves 60 days of deterministic data. Its `/_admin` endpoints inject real-world failures for the tests and the demo. For real use, point `SOURCES_URL` and the tokens at the real APIs.
 
-## The dbt project (`warehouse/`)
+## The dbt project ([`warehouse/`](warehouse))
 
 | Layer | Models | What happens there |
 |---|---|---|
@@ -44,11 +44,11 @@ The `sources` service is a **local stand-in** with the request shapes of the rea
 
 The 20 data tests are:
 - unique and not-null keys, accepted currencies and channels, and relationships (every charge belongs to an order, every refund to a charge)
-- `assert_store_and_payments_agree`: store totals reconcile with what Stripe charged
-- `assert_refunds_within_charge`
-- `assert_no_negative_ad_spend`
-- `assert_ad_spend_unique`: re-loads replace, never add
-- `assert_daily_matches_orders`: no join fan-out or dropped days
+- [`assert_store_and_payments_agree`](warehouse/tests/assert_store_and_payments_agree.sql): store totals reconcile with what Stripe charged
+- [`assert_refunds_within_charge`](warehouse/tests/assert_refunds_within_charge.sql)
+- [`assert_no_negative_ad_spend`](warehouse/tests/assert_no_negative_ad_spend.sql)
+- [`assert_ad_spend_unique`](warehouse/tests/assert_ad_spend_unique.sql): re-loads replace, never add
+- [`assert_daily_matches_orders`](warehouse/tests/assert_daily_matches_orders.sql): no join fan-out or dropped days
 
 ## Design decisions
 

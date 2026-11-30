@@ -10,7 +10,7 @@ customer email ──▶ IMAP inbox ──▶ worker: triage ──▶ retrieve 
                                    (Claude or offline)   (BM25, sections)                    roles, audit trail          (In-Reply-To)
 ```
 
-**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 

@@ -14,7 +14,7 @@ Shipflow does that path from the shop's "paid" webhook, and stops at the right p
  carrier scans (signed webhooks) ─▶ delivered / problems (unknown address, refused, damaged, no scan for 3 days)
 ```
 
-**▶ [Watch the 50-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 50-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 

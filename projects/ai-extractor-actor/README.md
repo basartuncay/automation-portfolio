@@ -49,7 +49,3 @@ They cover:
 - missing input and an invalid schema each failing with the right message, in a fresh process the way the platform runs it
 
 The Docker image (`.actor/Dockerfile`, based on `apify/actor-python:3.12`) was built and run locally.
-
-## Market check
-
-Measured with apify-niche-finder on 2026-11-09: "json schema" extraction has 17 actors with about 14 monthly users in total. The closest competitor, Apify's own `ai-web-scraper`, has about 167. Competition is low, but so is demand, so treat this as a portfolio piece and a cheap Store experiment, not an income bet.

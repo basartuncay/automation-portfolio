@@ -12,7 +12,7 @@ Reviewdesk reads new reviews for every location and drafts a reply in the review
    1-2★, health, safety, legal ─▶ also a Slack alert; the draft takes it private and never repeats the claim
 ```
 
-**▶ [Watch the 48-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 48-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 

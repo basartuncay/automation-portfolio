@@ -7,7 +7,7 @@ supplier email ──▶ IMAP inbox ──▶ intake worker ──▶ extractor 
    (PDF)                          retries, no loss     arithmetic checks           roles, four-eyes, audit trail
 ```
 
-**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack. Emails arrive, a scanned PDF is read by OCR, one person approves and another pays, and the audit trail shows it all. It was recorded with Playwright by `demo/record.py` and edited in Remotion (`demo/video`).
+**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack. Emails arrive, a scanned PDF is read by OCR, one person approves and another pays, and the audit trail shows it all. It was recorded with Playwright by [`demo/record.py`](demo/record.py) and edited in Remotion ([`demo/video`](demo/video)).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -34,7 +34,7 @@ Log in as `admin@`, `approver@`, `payer@` or `viewer@example.com` (password `pas
 |---|---|---|
 | `panel` | Laravel 13 + Filament 5 on FrankenPHP: approval workflow, roles, four-eyes rule, audit trail, token-protected ingestion API | [filament-ops-panel](../filament-ops-panel) |
 | `extractor` | FastAPI service: PDF → invoice fields and line items; arithmetic checks; Tesseract OCR for scanned PDFs | [invoice-extractor](../invoice-extractor) |
-| `intake` | Python worker: polls the inbox over IMAP and files each PDF attachment | `intake/` |
+| `intake` | Python worker: polls the inbox over IMAP and files each PDF attachment | [`intake/`](intake) |
 | `mail` | GreenMail test server (SMTP + IMAP) standing in for the real AP mailbox | image |
 
 In production, point `IMAP_*` at the real mailbox (Gmail, Outlook or any IMAP server, port 993 with SSL) and drop the `mail` service.

@@ -16,7 +16,7 @@ Most outbound setups are five tools glued together: an export from Apollo, a spr
                                                       CRM contact + deal (HubSpot API)
 ```
 
-**▶ [Watch the 62-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion). The replies in it are real emails sent over SMTP.
+**▶ [Watch the 62-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion). The replies in it are real emails sent over SMTP.
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -31,7 +31,7 @@ Most outbound setups are five tools glued together: an export from Apollo, a spr
 docker compose up --build       # panel on http://127.0.0.1:8100 (local demo login: growth@example.com / password)
 ```
 
-Then import `samples/apollo-export.csv` on the Imports page.
+Then import [`samples/apollo-export.csv`](samples/apollo-export.csv) on the Imports page.
 
 The stack includes:
 - **A local mail server** holding every prospect's mailbox and the sales inbox.

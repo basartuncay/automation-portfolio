@@ -7,7 +7,7 @@ Loads a messy CSV or Excel export into an Airtable table: maps columns, cleans a
 - **Reads CSV and XLSX**, including Excel's BOM-prefixed CSV exports and skipping blank rows.
 - **Maps columns through config** (`mapping.json`): source column → target field, type, required. A new client spreadsheet needs a new mapping, not new code.
 - **Cleans values:**
-  - `https://www.Acme.com/about` becomes `acme.com`
+  - `https://www.Acme.example/about` becomes `acme.example`
   - `$4,500,000` becomes `4500000`
   - `14.05.2026`, `05/14/2026` and Excel dates become `2026-05-14`
 - **Rejects bad rows** to `rejects.csv` with the row number and reason (missing required value, non-numeric number, impossible date like 31/02). The rest of the file still loads.

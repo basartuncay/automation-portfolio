@@ -1,0 +1,54 @@
+{
+ "file": "chatline.webm",
+ "who": "Real stack · local stand-ins for the WhatsApp Cloud API and the shop",
+ "accent": "#7ef2c1",
+ "bg": "#2b2870",
+ "font": "'Avenir Next', Avenir, sans-serif",
+ "kicker": "Chatline · real recording",
+ "title": "WhatsApp customer service that knows when to hand over",
+ "sub": "Order tracking and returns by tapping buttons, a person for everything else, and WhatsApp's 24-hour, template and opt-in rules built in.",
+ "outro": "Python · FastAPI · SQLite · WhatsApp Cloud API · signed webhooks · Docker · e2e in GitHub Actions.",
+ "thumbKicker": "WHATSAPP",
+ "thumbTitle": "Orders and returns on WhatsApp",
+ "thumbSub": "Chatline · bot + team inbox",
+ "trim": 0.0,
+ "end": 56.26,
+ "caps": [
+  {
+   "from": 0.1,
+   "text": "A customer asks on WhatsApp where her order is"
+  },
+  {
+   "from": 4.86,
+   "text": "Two orders on her number: she picks one from a list, and gets the tracking link"
+  },
+  {
+   "from": 8.16,
+   "text": "Then a return, by tapping: the order, the item, the reason"
+  },
+  {
+   "from": 22.2,
+   "text": "Registered with the shop, free label included. No person needed"
+  },
+  {
+   "from": 25.2,
+   "text": "Another customer has a complaint. The bot hands it to a person and stays quiet"
+  },
+  {
+   "from": 33.07,
+   "text": "The team inbox: what needs a person comes first"
+  },
+  {
+   "from": 37.42,
+   "text": "Cleo answers from the inbox while the 24-hour window is open. Ticks show delivered and read"
+  },
+  {
+   "from": 43.38,
+   "text": "He opts in to updates with START. When the order ships, an approved template goes out"
+  },
+  {
+   "from": 52.22,
+   "text": "Every conversation, who solved it, and how"
+  }
+ ]
+}

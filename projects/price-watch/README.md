@@ -11,7 +11,7 @@ competitor sites ──▶ watcher: crawl (retries, polite delays) ──▶ hea
                                                                         panel: positions, charts, alerts, crawl health
 ```
 
-**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 1-minute demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 

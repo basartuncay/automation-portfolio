@@ -1,0 +1,7 @@
+﻿firstName;lastName;jobTitle;companyName;email;companyWebsite;location;profileUrl
+Jonas;Becker;Head of Operations;Kaffeekontor;jonas.becker@kaffeekontor.example;kaffeekontor.example;Hamburg, Germany;https://linkedin.example/in/jonas-becker
+Lena;Hoffmann;Founder;Nordlicht;lena@nordlicht-shop.example;nordlicht-shop.example;Kiel, Germany;https://linkedin.example/in/lena-hoffmann
+Ole;Hansen;CTO;Nordlicht Shop;ole@nordlicht-shop.example;nordlicht-shop.example;Kiel, Germany;https://linkedin.example/in/ole-hansen
+Sven;Krüger;Head of Sales;Competitor GmbH;sven@competitor.example;competitor.example;Berlin, Germany;https://linkedin.example/in/sven
+Julia;Frank;Operations Manager;Lumen Lighting;julia.frank@lumen-lighting.example;lumen-lighting.example;Utrecht, Netherlands;
+;;;;;;;

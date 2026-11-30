@@ -14,7 +14,7 @@ Most WhatsApp questions a shop gets are "where is my order?" and "how do I send 
  shop: "order shipped" ─▶ opted in? ─▶ approved template (works outside the 24-hour window)
 ```
 
-**▶ [Watch the 65-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion). Every tap on the phone is a real signed webhook to the app.
+**▶ [Watch the 65-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion). Every tap on the phone is a real signed webhook to the app.
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -29,7 +29,7 @@ Most WhatsApp questions a shop gets are "where is my order?" and "how do I send 
 docker compose up --build       # team inbox http://127.0.0.1:8108 (local demo login: care@example.com / password)
 ```
 
-A customer's phone is at `http://127.0.0.1:8109/phone/4917612345678?token=<FAKES_ADMIN_TOKEN>`: type or tap there.
+A customer's phone is at `http://127.0.0.1:8109/phone/4915550000011?token=<FAKES_ADMIN_TOKEN>`: type or tap there.
 
 The `apis` service is a **local stand-in** for the WhatsApp Cloud API and a shop. It enforces what the real API enforces:
 - error `131047` outside the 24-hour window

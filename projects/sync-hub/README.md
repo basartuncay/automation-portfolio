@@ -22,7 +22,7 @@ CRM ──polling with a cursor─────▶ ┘    dedupe,       mapping, 
                           failures: retry with backoff / Retry-After ─▶ dead letters ─▶ replay from the panel
 ```
 
-**▶ [Watch the 68-second demo](docs/demo.mp4)**: a real recording of the running stack, made with `demo/record.py` (Playwright) and `demo/video` (Remotion).
+**▶ [Watch the 68-second demo](docs/demo.mp4)**: a real recording of the running stack, made with [`demo/record.py`](demo/record.py) (Playwright) and [`demo/video`](demo/video) (Remotion).
 
 [![Demo video](docs/demo-thumb.png)](docs/demo.mp4)
 
@@ -56,7 +56,7 @@ The `apis` service is a **local stand-in** for the two systems, with the request
   - **No echo loops.** The hub's own write coming back as a webhook or poll result matches the snapshot and is logged as "no change". The e2e test checks that the write counters stay still over several poll cycles.
   - **Only changed fields are written,** never a full overwrite.
   - **Conflicts go to a person.** Before writing, the hub reads the target. If the same field also changed there since the last sync, to a different value, neither side is overwritten. The conflict waits in the panel, and the chosen value is written to the other side.
-- **Edits on both sides at once aren't lost.** After a write, the target's snapshot advances only for the fields that were written. Its own pending edits in other fields stay visible for its own event. The recording caught the first version getting this wrong: a CRM edit was swallowed when a store order synced first. `test_concurrent_edits_on_both_sides_are_not_lost` now guards it, and the e2e test runs the same scenario.
+- **Edits on both sides at once aren't lost.** After a write, the target's snapshot advances only for the fields that were written. Its own pending edits in other fields stay visible for its own event. The recording caught the first version getting this wrong: a CRM edit was swallowed when a store order synced first. [`test_concurrent_edits_on_both_sides_are_not_lost`](tests/test_hub.py) now guards it, and the e2e test runs the same scenario.
 - **Always act on current state.** Webhooks can be retried or arrive out of order, so the hub re-reads the record instead of trusting the payload.
 - **Events processed in order:**
   - Events are de-duplicated by webhook id or poll version.

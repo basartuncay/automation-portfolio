@@ -1,0 +1,46 @@
+{
+ "file": "paymatch.webm",
+ "who": "Real stack · real mail server · local stand-in for the accounting system",
+ "accent": "#6fb592",
+ "bg": "#13294b",
+ "font": "Charter, Georgia, serif",
+ "kicker": "Paymatch · real recording",
+ "title": "Bank statement in, invoices settled, reminders only where due",
+ "sub": "CAMT.053 and CSV statements matched to open invoices with explained scores, booked in accounting when sure, the rest reviewed by a person.",
+ "outro": "Python · FastAPI · SQLite · CAMT.053 · defusedxml · accounting API · SMTP · Docker · e2e in GitHub Actions.",
+ "thumbKicker": "FINANCE",
+ "thumbTitle": "Payments matched, with reasons",
+ "thumbSub": "Paymatch · CAMT.053 → invoices → reminders",
+ "trim": 2.3400000000000003,
+ "end": 42.7,
+ "caps": [
+  {
+   "from": 2.64,
+   "text": "This morning's bank statement as CAMT.053, the XML format German and EU banks export"
+  },
+  {
+   "from": 4.53,
+   "text": "9 bookings read. 6 payments matched and booked on their own, through a short outage of the accounting API"
+  },
+  {
+   "from": 10.26,
+   "text": "Every match says why: a discount taken, a bank fee kept, two invoices in one transfer, a part payment"
+  },
+  {
+   "from": 19.33,
+   "text": "The bank's CSV export overlaps the CAMT file. The same bookings aren't imported twice"
+  },
+  {
+   "from": 24.23,
+   "text": "Two payments weren't clear enough. €560 from a private name fits two invoices equally"
+  },
+  {
+   "from": 28.66,
+   "text": "A person picks the right one. The marketplace payout isn't an invoice payment at all"
+  },
+  {
+   "from": 33.9,
+   "text": "Reminders go only to customers who really owe money, for what's still open"
+  }
+ ]
+}
