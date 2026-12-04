@@ -19,8 +19,8 @@ jobs:
       run:
         working-directory: projects/${{ matrix.project }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - if: matrix.project == 'invoice-extractor'
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr  # enables the real OCR test
       - run: uv sync --all-extras
@@ -29,7 +29,7 @@ jobs:
   niche-finder:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 projects/apify-niche-finder/niche_finder.py test
 
   laravel:
@@ -38,8 +38,8 @@ jobs:
       run:
         working-directory: projects/filament-ops-panel/src
     steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: "8.4"
           extensions: intl, zip, bcmath, pdo_sqlite
@@ -50,9 +50,9 @@ jobs:
   n8n-flow:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-node@v7
         with: { node-version: 20 }
       - run: npm install -g n8n@2.4.6 && sudo apt-get install -y sqlite3
       - name: Start the extractor API
@@ -73,8 +73,8 @@ jobs:
     # The whole flagship stack in Docker: email in over SMTP -> intake -> OCR/extraction -> panel database.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: End-to-end test
         working-directory: projects/invoice-platform
         run: ./e2e.sh  # stack is left up so the log step below can read it; the runner is discarded anyway
@@ -87,7 +87,7 @@ jobs:
     # Support Desk stack in Docker: customer email over SMTP -> triage + cited draft -> agent sends -> reply in customer's mailbox.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/support-desk
         run: ./e2e.sh
@@ -100,7 +100,7 @@ jobs:
     # Price Watch stack in Docker: baseline crawl -> competitor price changes -> alerts in panel + Slack -> digest email.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/price-watch
         run: ./e2e.sh
@@ -113,7 +113,7 @@ jobs:
     # Ops Agent in Docker: tasks via API, refund held and approved by a manager, evals in the container, MCP client.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/ops-agent
         run: ./e2e.sh
@@ -126,7 +126,7 @@ jobs:
     # Sync Hub in Docker: OAuth connect, two-way sync, no loops, conflict, outage + replay, forged webhook, token refresh.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/sync-hub
         run: ./e2e.sh
@@ -139,7 +139,7 @@ jobs:
     # Revenue Pipeline in Docker: exact totals vs the sources, a failing data test, schema drift, a late refund.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/revenue-pipeline
         run: ./e2e.sh
@@ -152,7 +152,7 @@ jobs:
     # Table Desk in Docker: website, phone-agent tools, SMS cancel, waitlist offer, SMS outage, forged webhook, panel.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/table-desk
         run: ./e2e.sh
@@ -165,7 +165,7 @@ jobs:
     # Lead Engine in Docker with a real SMTP/IMAP server: imports, scoring, sequence, five reply kinds, unsubscribe, CRM.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/lead-engine
         run: ./e2e.sh
@@ -178,7 +178,7 @@ jobs:
     # Stock Sync in Docker: Shopify + Amazon + warehouse on one ledger, sell-out, oversell, throttling, reconciliation.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/stock-sync
         run: ./e2e.sh
@@ -191,7 +191,7 @@ jobs:
     # Kickoff in Docker with a real mail server: enquiry, proposal, signing + PDF, Stripe deposit, provisioning, reminders.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/kickoff
         run: ./e2e.sh
@@ -204,8 +204,8 @@ jobs:
     # Paymatch in Docker: CAMT.053 + CSV import, matching, booking through outages, review, reminders by email.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: End-to-end test
         working-directory: projects/paymatch
         run: ./e2e.sh
@@ -218,7 +218,7 @@ jobs:
     # Chatline in Docker: webhook handshake, tracking, returns, handoff, 24-hour rule, opt-in templates, forged webhook.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/chatline
         run: ./e2e.sh
@@ -231,7 +231,7 @@ jobs:
     # Accessflow in Docker: joiner, mover, privileged approval, immediate leaver, drift, audit export.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/accessflow
         run: ./e2e.sh
@@ -244,7 +244,7 @@ jobs:
     # Meter in Docker: usage counted once, Stripe meter + reconciliation, failed payment, grace, restriction, recovery.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/meter
         run: ./e2e.sh
@@ -257,7 +257,7 @@ jobs:
     # Shipflow in Docker: carrier rules, holds and fixes, labels, batch PDF, fulfilment, tracking, forged webhooks.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/shipflow
         run: ./e2e.sh
@@ -270,7 +270,7 @@ jobs:
     # Reviewdesk in Docker: paging, policy, scheduled and approved replies, Slack alerts, answered-elsewhere, stats.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: End-to-end test
         working-directory: projects/reviewdesk
         run: ./e2e.sh
